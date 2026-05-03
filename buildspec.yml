@@ -1,0 +1,15 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto17 # Use the version matching your project (8, 11, 17)
+  build:
+    commands:
+      - echo Running REST Assured Tests...
+      - mvn test # This command runs your TestNG/JUnit tests
+reports:
+  surefire-reports: # This lets AWS display your test results in the console
+    files:
+      - '**/*'
+    base-directory: 'target/surefire-reports'
